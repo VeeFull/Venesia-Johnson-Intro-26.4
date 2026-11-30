@@ -14,12 +14,9 @@ section {
 
 h1 {
     font-size: 2rem;
+    font-weight: bold;
     color: #102a43;
     margin-bottom: 0.5rem;
-}
-
-#Connect {
-    text-align: center;
 }
 
 #Experience ul,
@@ -41,7 +38,7 @@ h1 {
 
 
 #Connect .Connect-links,
-#connect ul {
+#Connect ul {
 
     display: flex;
     justify-content: center;
