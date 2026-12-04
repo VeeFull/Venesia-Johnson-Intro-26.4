@@ -1,18 +1,19 @@
 const body = document.body;
 const footerElement = document.createElement("footer");
 body.appendChild(footerElement);
-const thisYear = today.getFullYear();
 const today = new Date();
+const thisYear = today.getFullYear();
+
 const footer = document.querySelector("footer");
 const copyright = document.createElement("p");
 copyright.innerHTML = `\u00A9 VenesiaJohnson ${thisYear}`;
 footer.appendChild(copyright);
 
-const Skills =  ["JavaScript", "HTML", "CSS"];
-const SkillsSection = document.getElementById("Skills");
-const SkillsList = SkillsSection.querySelector("ul");
-for (let i= 0; i<Skills.length; i++) {
-    const Skill = document.createElement("Li");
-    Skill.innerText = Skills[i];
-    SkillsList.appendChild(Skill);
+const skills =  ["JavaScript", "HTML", "CSS"];
+const skillsSection = document.getElementById("skills");
+const skillsList = skillsSection.querySelector("ul");
+for (let i= 0; i<skills.length; i++) {
+    const skill = document.createElement("li");
+    skill.innerText = skills[i];
+    skillsList.appendChild(skill);
 }
