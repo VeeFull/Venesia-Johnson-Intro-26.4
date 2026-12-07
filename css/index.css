@@ -46,3 +46,46 @@ h2 {
     text-decoration: none;
     border-radius: 4px;
 }
+
+form[name="leave_message"] {
+ display: flex;
+ flex-direction: column;
+ gap: 0.75rem;
+ max-width: 480px;
+}
+
+form[name="leave_message"] input,
+form[name="leave_message"] textarea{
+    padding: 0.5rem;
+    font-size: 1 rem;
+    border: 1 px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+
+}
+
+form[name="leave_message"] button[type="submit"],
+#messages button{
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.65rem 1.1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius:6px;
+}
+
+@media (max-width: 600px) {
+    form[name="leave_message"] {
+        gap: 1 rem;
+        padding: 0 0.5rem;
+    }
+
+    form [name="leave_message"] input,
+    form[name="leave_message"] textarea,
+    form[name="leave_message"] button[type="submit"] {
+        font-size: 1.05rem;
+        padding: 0.85rem;
+
+    }
+}
