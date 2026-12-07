@@ -16,6 +16,7 @@ for (let i= 0; i<skills.length; i++) {
     const skill = document.createElement("li");
     skill.innerText = skills[i];
     skillsList.appendChild(skill);
+}
 
     const messageForm = document.querySelector('form[name="leave_message"]');
 
@@ -28,11 +29,10 @@ for (let i= 0; i<skills.length; i++) {
 
         console.log(usersName, usersEmail, usersMessage);
 
-        messageForm.requestFullscreen();
 
     
         const messageSection = document.getElementById('messages');
-        const messageList = message.querySelector('ul');
+        const messageList = messageSection.querySelector('ul');
 
         const newMessage = document.createElement('li');
         newMessage.innerHTML =`<a href="mailto:${usersEmail}">${usersName}</a><span> wrote: ${usersMessage}</span>`;
@@ -41,15 +41,14 @@ for (let i= 0; i<skills.length; i++) {
         removeButton.innerText = 'remove';
         removeButton.type = 'button';
 
-        removeButton.addEventListener('click', () => {
+        removeButton.addEventListener("click", () => {
             const entry = removeButton.parentNode;
-            entry.remove;
-
+            entry.remove();
         });
+
         newMessage.appendChild(removeButton);
         messageList.appendChild(newMessage);
 
-        messageForm.requestFullscreen();
-    });
+            messageForm.reset();
 
-}
+    });
