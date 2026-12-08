@@ -9,12 +9,12 @@ const copyright = document.createElement("p");
 copyright.innerHTML = `\u00A9 VenesiaJohnson ${thisYear}`;
 footer.appendChild(copyright);
 
-const skills =  ["JavaScript", "HTML", "CSS"];
-const skillsSection = document.getElementById("skills");
+const Skills =  ["JavaScript", "HTML", "CSS"];
+const skillsSection = document.getElementById("Skills");
 const skillsList = skillsSection.querySelector("ul");
-for (let i= 0; i<skills.length; i++) {
+for (let i= 0; i<Skills.length; i++) {
     const skill = document.createElement("li");
-    skill.innerText = skills[i];
+    skill.innerText = Skills[i];
     skillsList.appendChild(skill);
 }
 
