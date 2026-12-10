@@ -30,7 +30,7 @@ fetch ("https://api.github.com/users/VeeFull/repos")
 
     .then ((data) => {
         const repositories = data;
-        
+        console.log("fetched repositories:", repositories);
 
         const projectSection = document.getElementById("projects");
         const projectList = projectSection.querySelector("ul");

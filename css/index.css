@@ -1,4 +1,4 @@
-/* Page body: background, default text color, and font */
+
 body {
     background-color: #c1e4f6;
     font-family: Arial, sans-serif;
@@ -6,25 +6,25 @@ body {
     padding: 20px;
 }
 
-/* SPacing between sections */
+
 section {
     margin-bottom: 32px;
     padding: 16px;
 }
 
-/*Heading */
+
 h2 {
     font-size: 1.5rem;
     font-weight: 700;
     color: #102a43;
 }
 
-/*Example alignment tweak on one section */
+
 #Connect {
     text-align: centre;
 }
 
-/* Experience list items as styled blocks */
+
 #Experience li {
     list-style: none;
     background-color: #93c4ef;
@@ -36,7 +36,7 @@ h2 {
 
 }
 
-/* Connect links */
+
 #Connect a {
     display: inline-block;
     margin: 0 8px;
