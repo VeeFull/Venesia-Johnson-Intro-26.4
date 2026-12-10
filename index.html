@@ -4,37 +4,43 @@
 <head>
     <meta charset ="UTF-8">
     <title> Venesia Johnson's Portfolio </title>
-    <meta http-equiv="refresh" content="30">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/index.css">
 
-    <nav>
-        <a href="About">About</a>
-        <a href="Experience">Experience</a>
-        <a href="Skills">Skills</a>
-        <a href="Projects">Projects</a>
-        <a href="Connect">Connect</a>
-    </nav>
+    </head>
 
-    <!-- Your existing About, Experience, and Connect sectionsgo here-->
+    <body>
+        <h1> Venesia Johnson </h1>
+    <nav>
+        <a href="#About">About</a>
+        <a href="#Experience">Experience</a>
+        <a href="#Skills">Skills</a>
+        <a href="#Projects">Projects</a>
+        <a href="#Connect">Connect</a>
+        <a href="#Contact">Contact</a>
+
+</nav>
+
+
      <section id="Skills">
         <h2> Skills</h2>
         <ul></ul>
      </section>
+
      <section id="Projects">
         <h2>Projects</h2>
         <ul></ul>
      </section>
-</head>
 
-<body>
-<h1> Venesia Johnson </h1>
+     </body>
+
 <section id="About">
 <h2> About </h2>
-<p> Venesia Johnson is a dedicated teacher, author, and an aspiring web developer. Her love for
-the Lord shapes both her life and her writing, inspiring her to encourage others
-toward spiritual growth and wholehearted living. When she is not teaching, writing, or coding,
-she enjoys peaceful nature walks to connect with her Maker. </p>
+<p> I am a dedicated teacher, author, and an aspiring software developer. My love for
+the Lord shapes both my life and writing, encouraging others
+toward spiritual growth and wholehearted living. When I'm not teaching, writing, or coding,
+I enjoy peaceful nature walks to connect with my Lord. </p>
+
 </section>
 
 <section id="Experience"> 
@@ -44,8 +50,9 @@ she enjoys peaceful nature walks to connect with her Maker. </p>
     <li> JavaScript </li>
     <li> HTML </li>
     <li> CSS </li>
-    <li> General math and Algebra </li>
-    <li> Educational technologies including IXL, Learning A-Z, ReadingPlus, Canvas, Canva </li>
+    <li> Math </li>
+    <li> Educational technologies </li>
+
 
 </ul>
 </section>
@@ -55,6 +62,27 @@ she enjoys peaceful nature walks to connect with her Maker. </p>
 <a href="https://github.com/VeeFull">GitHub</a>
 <a href="https://www.linkedin.com/in/venesia-j-b1930a85">LinkedIn</a>
 </section>
+
+<section id="Contact">
+    <h2>Leave a Message</h2>
+
+    <form name="leave_message">
+        <label for ="usersName">Name</label>
+        <input type="text" id="usersName" name="usersName" required="true"><br>
+
+        <label for="usersEmail">Email</label>
+        <input type="email" id="usersEmail" name="usersEmail" required /> <br />
+    
+        <label for="usersMessage">Message</label>
+        <textarea id="usersMessage" name="usersMessage" required></textarea><br />
+
+        <button type="submit">Submit</button>
+            
+    </form>
+
+</section>
+
+<script src="js/index.js"></script>
 
 </body>
 </html>
