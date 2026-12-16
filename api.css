@@ -1,0 +1,23 @@
+
+#content{
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px 5px rgba(0,0,0,0.1);
+}
+
+.crop-card{
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    background-color:#fafafa;
+}
+
+.crop-card h3{
+    color: #2e7d32;
+
+    
+}
