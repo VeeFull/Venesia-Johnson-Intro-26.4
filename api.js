@@ -25,7 +25,7 @@ async function fetchJson(url, label) {
   }
 }
 
-// Endpoint 1: GET /api/v2/species-list
+
 allCropsBtn.addEventListener("click", async () => {
   const url = `${SPECIES_LIST_URL}?key=${encodeURIComponent(API_KEY)}&page=1`;
   const payload = await fetchJson(url, "species list (/v2/species-list)");
@@ -46,7 +46,7 @@ allCropsBtn.addEventListener("click", async () => {
     .join("");
 });
 
-// Endpoint 2: GET /api/v2/species/details/{id} (e.g., species ID 1)
+
 tomatoBtn.addEventListener("click", async () => {
   const speciesId = 1;
   const url = `${SPECIES_DETAILS_BASE}/${speciesId}?key=${encodeURIComponent(API_KEY)}`;
