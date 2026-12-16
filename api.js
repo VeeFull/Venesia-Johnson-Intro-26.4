@@ -3,11 +3,11 @@ const statusEl = document.getElementById("status");
 const allCropsBtn = document.getElementById("all-crops-btn");
 const tomatoBtn = document.getElementById("tomato-info-btn");
 
-// Example using Trefle / Perenual pattern: swap in your chosen API base URL and key/params
-const API_BASE = "https://perenual.com/api/species-list";
 const API_KEY = "YOUR_API_KEY";
+const SPECIES_LIST_URL = "https://perenual.com/api/v2/species-list";
+const SPECIES_DETAILS_BASE = "https://perenual.com/api/v2/species/details";
 
-async function fetchEndpoint(url, label) {
+async function fetchJson(url, label) {
   statusEl.textContent = `Loading ${label}...`;
   outputEl.innerHTML = "";
 
@@ -16,28 +16,29 @@ async function fetchEndpoint(url, label) {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-    const data = await response.json();
-    statusEl.textContent = `Showing ${label}`;
-    return data;
-  } catch (err) {
-    statusEl.textContent = `Could not load ${label}: ${err.message}`;
+    const payload = await response.json();
+    statusEl.textContent = `Loaded ${label}`;
+    return payload;
+  } catch (error) {
+    statusEl.textContent = `Failed to load ${label}: ${error.message}`;
     return null;
   }
 }
 
-// GET Request 1: List / collection of crops
+// Endpoint 1: GET /api/v2/species-list
 allCropsBtn.addEventListener("click", async () => {
-  const url = `${API_BASE}?key=${encodeURIComponent(API_KEY)}&page=1`;
-  const data = await fetchEndpoint(url, "all crops (endpoint 1)");
-  if (!data?.data) return;
+  const url = `${SPECIES_LIST_URL}?key=${encodeURIComponent(API_KEY)}&page=1`;
+  const payload = await fetchJson(url, "species list (/v2/species-list)");
+  if (!Array.isArray(payload?.data)) return;
 
-  outputEl.innerHTML = data.data
+  outputEl.innerHTML = payload.data
     .slice(0, 10)
     .map(
       (plant) => `
         <article class="card">
-          <h2>${plant.common_name ?? "Unnamed Crop"}</h2>
-          <p><strong>Scientific:</strong> ${(plant.scientific_name ?? []).join(", ")}</p>
+          <h2>${plant.common_name ?? "Unnamed Species"}</h2>
+          <p><strong>ID:</strong> ${plant.id ?? "N/A"}</p>
+          <p><strong>Scientific:</strong> ${(plant.scientific_name ?? []).join(", ") || "N/A"}</p>
           <p><strong>Cycle:</strong> ${plant.cycle ?? "N/A"}</p>
         </article>
       `
@@ -45,23 +46,20 @@ allCropsBtn.addEventListener("click", async () => {
     .join("");
 });
 
-// GET Request 2: Filtered / search query for tomatoes
+// Endpoint 2: GET /api/v2/species/details/{id} (e.g., species ID 1)
 tomatoBtn.addEventListener("click", async () => {
-  const url = `${API_BASE}?key=${encodeURIComponent(API_KEY)}&q=tomato`;
-  const data = await fetchEndpoint(url, "tomato results (endpoint 2)");
-  if (!data?.data) return;
+  const speciesId = 1;
+  const url = `${SPECIES_DETAILS_BASE}/${speciesId}?key=${encodeURIComponent(API_KEY)}`;
+  const detail = await fetchJson(url, `species details (/v2/species/details/${speciesId})`);
+  if (!detail || typeof detail !== "object") return;
 
-  outputEl.innerHTML = data.data
-    .slice(0, 10)
-    .map(
-      (plant) => `
-        <article class="card">
-          <h2>${plant.common_name ?? "Tomato Variety"}</h2>
-          <p><strong>Scientific:</strong> ${(plant.scientific_name ?? []).join(", ")}</p>
-          <p><strong>Watering:</strong> ${plant.watering ?? "N/A"}</p>
-          <p><strong>Sunlight:</strong> ${(plant.sunlight ?? []).join(", ") || "N/A"}</p>
-        </article>
-      `
-    )
-    .join("");
+  outputEl.innerHTML = `
+    <article class="card">
+      <h2>${detail.common_name ?? "Species Details"}</h2>
+      <p><strong>Scientific:</strong> ${(detail.scientific_name ?? []).join(", ") || "N/A"}</p>
+      <p><strong>Family:</strong> ${detail.family ?? "N/A"}</p>
+      <p><strong>Watering:</strong> ${detail.watering ?? "N/A"}</p>
+      <p><strong>Description:</strong> ${detail.description ?? "No description available."}</p>
+    </article>
+  `;
 });
