@@ -1,22 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Venesia Johnson's Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crop Explorer API</title>
+  <link rel="stylesheet" href="api.css" />
+  <script src="api.js" defer></script>
 </head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Portfolio</a>
+      <a href="index.html#About">About</a>
+      <a href="index.html#Experience">Experience</a>
+      <a href="index.html#Skills">Skills</a>
+      <a href="index.html#Projects">Projects</a>
+      <a href="index.html#Connect">Connect</a>
+      <a href="api.html" aria-current="page">Crop API</a>
+    </nav>
+  </header>
 
-  <body>
-    <button id="showCrops">All Crops</button>
-    <button id="showTomatoes">Tomato Details</button>
-
+  <main>
+    <h1>Crop &amp; Plant Data Explorer</h1>
+    <div class="controls">
+      <button id="all-crops-btn" type="button">Load All Crops</button>
+      <button id="tomato-info-btn" type="button">Load Tomato Details</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
     <div id="output"></div>
-
-    <script src="script.js"></script>
+  </main>
 </body>
-
 </html>
 
 
